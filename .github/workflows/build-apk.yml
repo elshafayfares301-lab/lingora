@@ -1,0 +1,24 @@
+name: Build LINGORA APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q -o lingora-source.zip
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '3.50.4', cache: true}
+      - uses: actions/cache@v4
+        with: {path: '~/.android', key: debug-keystore}
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk lingora-2.3.0.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.3.0
+          name: LINGORA 2.3.0
+          files: lingora-2.3.0.apk
