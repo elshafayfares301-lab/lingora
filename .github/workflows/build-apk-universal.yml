@@ -12,21 +12,18 @@ jobs:
           ZIP=$(ls -1 lingora-src-*.zip | sort -V | tail -1)
           echo "Using $ZIP"
           unzip -q -o "$ZIP" -d .
-      - name: Fetch the Arabic model
-        run: |
-          mkdir -p assets/tessdata
-          curl -fsSL -o assets/tessdata/ara.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/ara.traineddata
-          ls -l assets/tessdata/ara.traineddata
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
         with: {channel: stable, flutter-version: '3.50.4', cache: true}
       - uses: actions/cache@v4
         with: {path: '~/.android', key: debug-keystore}
+      - name: Keep the model out of the APK
+        run: rm -f assets/tessdata/ara.traineddata
       - run: flutter pub get
       - name: Read the version
         run: echo "VER=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)" >> $GITHUB_ENV
-      - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+      - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols --target-platform android-arm,android-arm64
       - run: cp build/app/outputs/flutter-apk/app-release.apk lingora-$VER-arm.apk
       - uses: softprops/action-gh-release@v2
         with:
@@ -42,10 +39,6 @@ jobs:
         run: |
           ZIP=$(ls -1 lingora-src-*.zip | sort -V | tail -1)
           unzip -q -o "$ZIP" -d .
-      - name: Fetch the Arabic model
-        run: |
-          mkdir -p assets/tessdata
-          curl -fsSL -o assets/tessdata/ara.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/ara.traineddata
       - uses: subosito/flutter-action@v2
         with: {channel: stable, flutter-version: '3.50.4', cache: true}
       - run: flutter pub get
