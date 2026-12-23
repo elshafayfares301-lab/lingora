@@ -7,17 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q -o lingora-src-264.zip
-      - name: Apply 2.3.4 changes
-        run: |
-          set -e
-          sed -i 's/^version: 2.3.3+27$/version: 2.3.4+28/' pubspec.yaml
-          sed -i "s/appVersionValue => '2.3.3'/appVersionValue => '2.3.4'/" lib/core/l10n/strings_ar.dart lib/core/l10n/strings_en.dart
-          sed -i 's/wifiOnly: _store.getBool(_kWifiOnly) ?? true,/wifiOnly: _store.getBool(_kWifiOnly) ?? false,/' lib/data/repositories/settings_repository.dart
-          grep -q '^version: 2.3.4+28$' pubspec.yaml
-          grep -q '?? false,' lib/data/repositories/settings_repository.dart
-          grep -q "appVersionValue => '2.3.4'" lib/core/l10n/strings_ar.dart
-          echo PATCH_OK
+      - run: unzip -q -o lingora-src-267.zip
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
@@ -26,26 +16,18 @@ jobs:
         with: {path: '~/.android', key: debug-keystore}
       - run: flutter pub get
       - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
-      - run: cp build/app/outputs/flutter-apk/app-release.apk lingora-2.3.4-universal.apk
+      - run: cp build/app/outputs/flutter-apk/app-release.apk lingora-2.3.5-universal.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.4
-          name: LINGORA 2.3.4
+          tag_name: v2.3.5
+          name: LINGORA 2.3.5
           files: |
-            lingora-2.3.4-universal.apk
+            lingora-2.3.5-universal.apk
   web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q -o lingora-src-264.zip
-      - name: Apply 2.3.4 changes
-        run: |
-          set -e
-          sed -i 's/^version: 2.3.3+27$/version: 2.3.4+28/' pubspec.yaml
-          sed -i "s/appVersionValue => '2.3.3'/appVersionValue => '2.3.4'/" lib/core/l10n/strings_ar.dart lib/core/l10n/strings_en.dart
-          sed -i 's/wifiOnly: _store.getBool(_kWifiOnly) ?? true,/wifiOnly: _store.getBool(_kWifiOnly) ?? false,/' lib/data/repositories/settings_repository.dart
-          grep -q '^version: 2.3.4+28$' pubspec.yaml
-          grep -q '?? false,' lib/data/repositories/settings_repository.dart
+      - run: unzip -q -o lingora-src-267.zip
       - uses: subosito/flutter-action@v2
         with: {channel: stable, flutter-version: '3.50.4', cache: true}
       - run: flutter pub get
