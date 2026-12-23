@@ -25,3 +25,17 @@ jobs:
           files: |
             lingora-2.3.1-arm64.apk
             lingora-2.3.1-arm32.apk
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q -o lingora-source-231.zip
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '3.50.4', cache: true}
+      - run: flutter pub get
+      - run: flutter build web --release --base-href /lingora/
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          publish_branch: gh-pages
