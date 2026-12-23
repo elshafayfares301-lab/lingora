@@ -30534,7 +30534,7 @@ a7.bf()
 a7.aaL(null,null,a2)
 a1.CW$!==$&&A.as()
 a1.CW$=a7
-a6=a7}a1.a52(new A.EV(a4,new A.PR(new A.p0(p,o,m,l,k,j,i!==!1,h===!0,g!==!1,f!==!1,e,d,c,n,b),a0,new A.ajQ(a),null),a5,a6,null))
+a6=a7}a1.a52(new A.EV(a4,new A.PR(new A.p0(p,o,m,l,k,j,i!==!1,h===!0,g!==!1,f===!0,e,d,c,n,b),a0,new A.ajQ(a),null),a5,a6,null))
 a1.O6()
 return A.O(null,r)}})
 return A.P($async$K_,r)},
@@ -98065,7 +98065,7 @@ gMP(){return"\u0643\u0628\u064a\u0631"},
 gMR(){return"\u0643\u0628\u064a\u0631 \u062c\u062f\u064b\u0627"},
 gOb(){return"\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629 \u0648\u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a"},
 gYk(){return"\u0625\u0635\u062f\u0627\u0631 \u0627\u0644\u062a\u0637\u0628\u064a\u0642"},
-gAG(){return"2.3.3"},
+gAG(){return"2.3.4"},
 gMl(){return"\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629"},
 gXX(){return"\u0639\u0646 LINGORA"},
 gZa(){return"\u0627\u062e\u062a\u0631 \u0627\u0644\u0644\u063a\u0629"},
@@ -98198,7 +98198,7 @@ gMP(){return"Large"},
 gMR(){return"Extra large"},
 gOb(){return"Privacy & Data"},
 gYk(){return"App Version"},
-gAG(){return"2.3.3"},
+gAG(){return"2.3.4"},
 gMl(){return"Privacy Policy"},
 gXX(){return"About LINGORA"},
 gZa(){return"Choose language"},
